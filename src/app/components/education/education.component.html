@@ -1,0 +1,21 @@
+<section class="section education" id="education">
+  <div class="container">
+    <div class="section-header">
+      <!-- <span class="section-tag">Background</span> -->
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <div class="education-list">
+      @for (edu of education; track edu.institution) {
+        <div class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-details">
+            <h3 class="edu-degree">{{ edu.degree }}</h3>
+            <p class="edu-institution">{{ edu.institution }}</p>
+            <p class="edu-meta">{{ edu.location }} · {{ edu.period }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

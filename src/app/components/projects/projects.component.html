@@ -1,0 +1,50 @@
+<section class="section projects" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.name; let i = $index) {
+        <article class="project-card" [class.featured]="i === 0">
+          <div class="project-header">
+            <div class="project-icon">
+              @switch (project.name) {
+                @case ('Ornamint') { <span>💎</span> }
+                @case ('Finorra.ai') { <span>📈</span> }
+                @case ('FinorraOTC') { <span>💱</span> }
+                @case ('PixoLand') { <span>🖼️</span> }
+                @case ('PixoFarm') { <span>🌾</span> }
+                @default { <span>🚀</span> }
+              }
+            </div>
+            <span class="project-role">{{ project.role }}</span>
+          </div>
+
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-desc">{{ project.description }}</p>
+
+          <ul class="project-highlights">
+            @for (highlight of project.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+
+          <div class="project-footer">
+            <div class="project-tags">
+              @for (tag of project.tags; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+            @if (project.url) {
+              <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="project-link">
+                Visit Live Site
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

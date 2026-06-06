@@ -1,0 +1,40 @@
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+
+    <div class="about-intro">
+      <p class="intro-lead">{{ data.about.intro }}</p>
+      <p class="intro-sub">{{ data.about.subIntro }}</p>
+    </div>
+
+    <div class="about-stats">
+      @for (stat of data.about.stats; track stat.label) {
+        <div class="stat-card">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="roles-grid">
+      @for (role of data.about.roles; track role.title) {
+        <div class="role-card">
+          <span class="role-icon">{{ role.icon }}</span>
+          <h3 class="role-title">{{ role.title }}</h3>
+          <p class="role-desc">{{ role.description }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- <div class="approach-section">
+      <h3 class="approach-heading">How I Work</h3>
+      <div class="approach-tags">
+        @for (item of data.about.approach; track item) {
+          <span class="approach-tag">{{ item }}</span>
+        }
+      </div>
+    </div> -->
+  </div>
+</section>

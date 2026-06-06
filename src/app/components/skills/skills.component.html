@@ -1,0 +1,21 @@
+<section class="section skills" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <!-- <span class="section-tag">Expertise</span> -->
+      <h2 class="section-title">Core Skills</h2>
+    </div>
+
+    <div class="skills-grid">
+      @for (category of skills; track category.title) {
+        <div class="skill-card">
+          <h3 class="skill-category">{{ category.title }}</h3>
+          <div class="skill-tags">
+            @for (skill of category.skills; track skill) {
+              <span class="skill-tag">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

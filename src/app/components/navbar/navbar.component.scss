@@ -1,0 +1,236 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    padding: 0.75rem 0;
+    background: rgba(10, 14, 23, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+
+  .logo-bracket {
+    color: var(--accent);
+  }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    &:hover {
+      color: var(--accent);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  .nav-socials {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: none !important;
+  }
+
+  .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+
+    &::after {
+      display: none;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover {
+      color: var(--accent);
+      border-color: rgba(0, 212, 170, 0.4);
+    }
+  }
+
+  .btn-nav-outline {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--border);
+    color: var(--text-primary) !important;
+    border-radius: 6px;
+    font-weight: 600;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent) !important;
+    }
+  }
+
+  .btn-nav {
+    padding: 0.5rem 1.25rem;
+    background: var(--accent);
+    color: var(--bg-primary) !important;
+    border-radius: 6px;
+    font-weight: 600;
+
+    &::after {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--accent-hover);
+      color: var(--bg-primary) !important;
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  width: 32px;
+  height: 32px;
+  position: relative;
+
+  span,
+  span::before,
+  span::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: all 0.3s ease;
+    position: absolute;
+    left: 4px;
+  }
+
+  span {
+    top: 15px;
+
+    &::before {
+      content: '';
+      top: -8px;
+    }
+
+    &::after {
+      content: '';
+      top: 8px;
+    }
+
+    &.open {
+      background: transparent;
+
+      &::before {
+        transform: rotate(45deg);
+        top: 0;
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+        top: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 5rem 2rem 2rem;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border);
+    transition: right 0.3s ease;
+
+    &.open {
+      right: 0;
+    }
+
+    li {
+      width: 100%;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    a {
+      font-size: 1rem;
+    }
+
+    .nav-socials {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border) !important;
+    }
+
+    .btn-nav,
+    .btn-nav-outline {
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+  }
+}
